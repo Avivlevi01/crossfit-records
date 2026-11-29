@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+<title id="t">A backup counts only if it comes back</title>
+<desc id="d">The live database is read into a compressed backup file. The file is restored into a temporary database with no network, the row counts of users, exercises, records and comments are compared with the file, and the temporary database is deleted.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-anchor:middle}
+.d{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;letter-spacing:1.5px}
+.c{transform-box:fill-box;transform-origin:center}
+@keyframes breathe{0%{opacity:.25}50%{opacity:.9}100%{opacity:.25}}
+.breathe{animation:breathe 12s ease-in-out infinite}
+@keyframes a0{0%{opacity:0;transform:translateX(0px)}6.0%{opacity:0;transform:translateX(0px)}6.5%{opacity:1;transform:translateX(0px)}14.0%{opacity:1;transform:translateX(98px)}14.5%{opacity:0;transform:translateX(98px)}100%{opacity:0;transform:translateX(0px)}}
+.a0{opacity:0;animation:a0 12s ease-in-out infinite}
+@keyframes a1{0%{opacity:0;transform:translateX(0px)}9.5%{opacity:0;transform:translateX(0px)}10.0%{opacity:1;transform:translateX(0px)}17.5%{opacity:1;transform:translateX(98px)}18.0%{opacity:0;transform:translateX(98px)}100%{opacity:0;transform:translateX(0px)}}
+.a1{opacity:0;animation:a1 12s ease-in-out infinite}
+@keyframes a2{0%{opacity:0;transform:translateX(0px)}13.0%{opacity:0;transform:translateX(0px)}13.5%{opacity:1;transform:translateX(0px)}21.0%{opacity:1;transform:translateX(98px)}21.5%{opacity:0;transform:translateX(98px)}100%{opacity:0;transform:translateX(0px)}}
+.a2{opacity:0;animation:a2 12s ease-in-out infinite}
+@keyframes a3{0%{opacity:0;transform:translateX(0px)}16.5%{opacity:0;transform:translateX(0px)}17.0%{opacity:1;transform:translateX(0px)}24.5%{opacity:1;transform:translateX(98px)}25.0%{opacity:0;transform:translateX(98px)}100%{opacity:0;transform:translateX(0px)}}
+.a3{opacity:0;animation:a3 12s ease-in-out infinite}
+@keyframes file{0%{opacity:0;transform:scale(.4)}14%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(.4)}100%{opacity:0;transform:scale(.4)}}
+.file{animation:file 12s ease-out infinite}
+@keyframes b0{0%{opacity:0;transform:translateX(0px)}30.0%{opacity:0;transform:translateX(0px)}30.5%{opacity:1;transform:translateX(0px)}38.0%{opacity:1;transform:translateX(84px)}38.5%{opacity:0;transform:translateX(84px)}100%{opacity:0;transform:translateX(0px)}}
+.b0{opacity:0;animation:b0 12s ease-in-out infinite}
+@keyframes b1{0%{opacity:0;transform:translateX(0px)}33.5%{opacity:0;transform:translateX(0px)}34.0%{opacity:1;transform:translateX(0px)}41.5%{opacity:1;transform:translateX(84px)}42.0%{opacity:0;transform:translateX(84px)}100%{opacity:0;transform:translateX(0px)}}
+.b1{opacity:0;animation:b1 12s ease-in-out infinite}
+@keyframes b2{0%{opacity:0;transform:translateX(0px)}37.0%{opacity:0;transform:translateX(0px)}37.5%{opacity:1;transform:translateX(0px)}45.0%{opacity:1;transform:translateX(84px)}45.5%{opacity:0;transform:translateX(84px)}100%{opacity:0;transform:translateX(0px)}}
+.b2{opacity:0;animation:b2 12s ease-in-out infinite}
+@keyframes b3{0%{opacity:0;transform:translateX(0px)}40.5%{opacity:0;transform:translateX(0px)}41.0%{opacity:1;transform:translateX(0px)}48.5%{opacity:1;transform:translateX(84px)}49.0%{opacity:0;transform:translateX(84px)}100%{opacity:0;transform:translateX(0px)}}
+.b3{opacity:0;animation:b3 12s ease-in-out infinite}
+@keyframes box{0%{opacity:0;transform:scale(.6)}24%{opacity:0;transform:scale(.6)}28%{opacity:1;transform:scale(1)}73%{opacity:1;transform:scale(1)}77%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+.box{animation:box 12s ease-out infinite}
+@keyframes fill{0%{transform:scaleY(0)}35%{transform:scaleY(0)}52%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+.fill{animation:fill 12s ease-in-out infinite}
+@keyframes gone{0%{opacity:0}76%{opacity:0}80%{opacity:1}94%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.gone{animation:gone 12s ease-out infinite}
+.gone{opacity:0}
+@keyframes tick0{0%{opacity:0;transform:scale(0)}52%{opacity:0;transform:scale(0)}56%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(0)}100%{opacity:0;transform:scale(0)}}
+.tick0{animation:tick0 12s ease-out infinite}
+@keyframes tick1{0%{opacity:0;transform:scale(0)}57%{opacity:0;transform:scale(0)}61%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(0)}100%{opacity:0;transform:scale(0)}}
+.tick1{animation:tick1 12s ease-out infinite}
+@keyframes tick2{0%{opacity:0;transform:scale(0)}62%{opacity:0;transform:scale(0)}66%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(0)}100%{opacity:0;transform:scale(0)}}
+.tick2{animation:tick2 12s ease-out infinite}
+@keyframes tick3{0%{opacity:0;transform:scale(0)}67%{opacity:0;transform:scale(0)}71%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(0)}100%{opacity:0;transform:scale(0)}}
+.tick3{animation:tick3 12s ease-out infinite}
+@keyframes stamp{0%{opacity:0;transform:scale(1.7)}79%{opacity:0;transform:scale(1.7)}83%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1)}98%{opacity:0;transform:scale(1.7)}100%{opacity:0;transform:scale(1.7)}}
+.stamp{animation:stamp 12s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="620" rx="24" fill="#0b0a0d"/>
+<rect x="1.5" y="1.5" width="1197" height="617" rx="23" fill="none" stroke="#2c2735" stroke-width="3"/>
+<text class="d" x="600" y="70" font-size="48" fill="#f3efe9">A BACKUP COUNTS ONLY IF IT <tspan fill="#ff4d2e">COMES BACK</tspan></text>
+<text x="600" y="110" font-size="22" fill="#a39cb0">Every day: back up, restore, compare, clean up</text>
+<path d="M258 278H356" stroke="#2c2735" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M352 266L366 278L352 290" fill="none" stroke="#2c2735" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528 278H612" stroke="#2c2735" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M608 266L622 278L608 290" fill="none" stroke="#2c2735" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858 278H916" stroke="#2c2735" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M912 266L926 278L912 290" fill="none" stroke="#2c2735" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(165 278)"><path d="M-65.0 -62.0V62.0C-65.0 94.4 65.0 94.4 65.0 62.0V-62.0" fill="none" stroke="#ff4d2e" stroke-width="5"/><ellipse cy="-62.0" rx="65.0" ry="24" fill="#15121a" stroke="#ff4d2e" stroke-width="5"/><path d="M-65.0 -20C-65.0 12.400000000000006 65.0 12.400000000000006 65.0 -20" fill="none" stroke="#ff4d2e" stroke-width="3"/><path d="M-65.0 22C-65.0 54.400000000000006 65.0 54.400000000000006 65.0 22" fill="none" stroke="#ff4d2e" stroke-width="3"/><circle class="breathe" cx="62" cy="-82" r="9" fill="#3ddc84"/></g>
+<rect class="a0" x="250" y="270" width="16" height="16" rx="4" fill="#ff4d2e"/><rect class="a1" x="250" y="270" width="16" height="16" rx="4" fill="#ff4d2e"/><rect class="a2" x="250" y="270" width="16" height="16" rx="4" fill="#ff4d2e"/><rect class="a3" x="250" y="270" width="16" height="16" rx="4" fill="#ff4d2e"/>
+<g transform="translate(442 278)"><path d="M-52 -72H20L52 -40V72H-52Z" fill="none" stroke="#2c2735" stroke-width="5" stroke-linejoin="round"/><g class="c file"><path d="M-52 -72H20L52 -40V72H-52Z" fill="#15121a" stroke="#ffc93c" stroke-width="5" stroke-linejoin="round"/><path d="M20 -72V-40H52" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linejoin="round"/><path d="M-30 -18H30M-30 4H30M-30 26H8" stroke="#a39cb0" stroke-width="5" stroke-linecap="round"/><text class="d" y="60" font-size="20" fill="#ffc93c">.SQL.GZ</text></g></g>
+<rect class="b0" x="520" y="270" width="16" height="16" rx="4" fill="#ffc93c"/><rect class="b1" x="520" y="270" width="16" height="16" rx="4" fill="#ffc93c"/><rect class="b2" x="520" y="270" width="16" height="16" rx="4" fill="#ffc93c"/><rect class="b3" x="520" y="270" width="16" height="16" rx="4" fill="#ffc93c"/>
+<g transform="translate(735 278)"><g class="c box"><rect x="-108" y="-112" width="216" height="224" rx="22" fill="none" stroke="#a39cb0" stroke-width="3" stroke-dasharray="10 10"/><clipPath id="tank"><path d="M-55 -52V58C-55 86 55 86 55 58V-52Z"/></clipPath><g clip-path="url(#tank)"><rect class="fill" x="-55" y="-52" width="110" height="134" fill="#3ddc84" opacity=".35" style="transform-box:fill-box;transform-origin:bottom"/></g><g transform="translate(0 4)"><path d="M-55.0 -56.0V56.0C-55.0 83.0 55.0 83.0 55.0 56.0V-56.0" fill="none" stroke="#3ddc84" stroke-width="5"/><ellipse cy="-56.0" rx="55.0" ry="20" fill="#15121a" stroke="#3ddc84" stroke-width="5"/></g></g><g class="gone"><text class="d" y="-6" font-size="34" fill="#a39cb0">DELETED</text><text y="28" font-size="19" fill="#a39cb0">nothing left behind</text></g></g>
+<rect x="930" y="166" width="226" height="224" rx="22" fill="#15121a" stroke="#2c2735" stroke-width="4"/>
+<text x="952" y="217" font-size="22" fill="#f3efe9" style="text-anchor:start">users</text><g transform="translate(1126 210)"><circle r="16" fill="none" stroke="#2c2735" stroke-width="3"/><g class="c tick0"><circle r="17" fill="#3ddc84"/><path d="M-8 0L-2 6L8 -6" fill="none" stroke="#0b0a0d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="952" y="265" font-size="22" fill="#f3efe9" style="text-anchor:start">exercises</text><g transform="translate(1126 258)"><circle r="16" fill="none" stroke="#2c2735" stroke-width="3"/><g class="c tick1"><circle r="17" fill="#3ddc84"/><path d="M-8 0L-2 6L8 -6" fill="none" stroke="#0b0a0d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="952" y="313" font-size="22" fill="#f3efe9" style="text-anchor:start">records</text><g transform="translate(1126 306)"><circle r="16" fill="none" stroke="#2c2735" stroke-width="3"/><g class="c tick2"><circle r="17" fill="#3ddc84"/><path d="M-8 0L-2 6L8 -6" fill="none" stroke="#0b0a0d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="952" y="361" font-size="22" fill="#f3efe9" style="text-anchor:start">comments</text><g transform="translate(1126 354)"><circle r="16" fill="none" stroke="#2c2735" stroke-width="3"/><g class="c tick3"><circle r="17" fill="#3ddc84"/><path d="M-8 0L-2 6L8 -6" fill="none" stroke="#0b0a0d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text class="d" x="165" y="438" font-size="28" fill="#f3efe9">LIVE DATABASE</text><text x="165" y="468" font-size="19" fill="#a39cb0">only read, never changed</text>
+<text class="d" x="442" y="438" font-size="28" fill="#f3efe9">BACKUP FILE</text><text x="442" y="468" font-size="19" fill="#a39cb0">compressed, kept locally</text>
+<text class="d" x="735" y="438" font-size="28" fill="#f3efe9">THROWAWAY DB</text><text x="735" y="468" font-size="19" fill="#a39cb0">no network, then removed</text>
+<text class="d" x="1043" y="438" font-size="28" fill="#f3efe9">SAME ROWS?</text><text x="1043" y="468" font-size="19" fill="#a39cb0">file against restored</text>
+<g transform="translate(600 522)"><g class="c stamp"><rect x="-196" y="-30" width="392" height="60" rx="30" fill="#3ddc84"/><text class="d" y="12" font-size="32" fill="#0b0a0d">&#10003; RESTORE PROVEN</text></g></g>
+<text x="600" y="590" font-size="19" fill="#a39cb0">Old files go after 14 days (the newest 3 always stay). A failure opens a window and is written to a log.</text>
+</svg>

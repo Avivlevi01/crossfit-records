@@ -88,6 +88,62 @@ GitHub starts a **clean machine** and checks the whole project on every push to 
 
 ---
 
+## 💾 Daily backups, proven by restore
+
+<div align="center">
+
+<img src="docs/backup-flow.svg" alt="Animation: the live database is read into a compressed file, the file is restored into a temporary database, row counts are compared, and the temporary database is deleted" width="100%">
+
+<sub>Illustration of one run of <a href="scripts/db_backup.py"><code>scripts/db_backup.py</code></a>.</sub>
+
+</div>
+
+A backup nobody has restored is only a hope. So **every backup is restored** before it counts, on a schedule, with no one watching.
+
+| Step | What happens |
+|---|---|
+| 📥 **Dump** | `pg_dump` reads the live database. Nothing there is changed. |
+| 🗜️ **Save** | A compressed `.sql.gz` file in `backups/` (ignored by git). |
+| 🧪 **Restore** | Into a brand new PostgreSQL container with **no network**, removed afterwards. |
+| 🔢 **Compare** | The file must be complete, the expected tables present, and every table's restored row count equal to the file's. |
+| 🧹 **Clean up** | Only after a good run: files older than 14 days go, the newest 3 always stay. |
+| 🔔 **Report** | Every scheduled run is logged. A failure also opens a window that stays on top, and the bad file is renamed `.failed`. |
+
+### Set it up (Windows)
+
+Needs **Docker Desktop** and **Python** (tested on 3.13), no extra packages. Copy the Neon connection string, then:
+
+```powershell
+python scripts/db_backup.py --setup-live --from-clipboard   # once: saved encrypted, clipboard cleared
+python scripts/db_backup.py --live                          # first backup + restore check
+python scripts/db_backup.py --schedule 20:00                # every day, Windows Task Scheduler
+python scripts/db_backup.py --status                        # last run, result, newest backup
+```
+
+| Also useful | |
+|---|---|
+| `--run-now` / `--unschedule` | Start the scheduled task now, or remove it |
+| `--check --live` / `--peek --live` | Re-check the newest file, or look at its table counts |
+| no flag | The same full run on the local practice database |
+| `--demo-broken` | Shows that damaged files are rejected (works on copies of a practice backup) |
+| `--demo-cleanup` / `--test-alert` | Preview the cleanup rule, or the failure window |
+
+<details>
+<summary><b>Why it is built this way, and what it does not do</b></summary>
+<br>
+
+- **Runs on your own computer, not in CI:** the files hold user data, and this repository is public.
+- **The secret stays out of the project:** Windows encrypts it for your user account (DPAPI) under `%LOCALAPPDATA%`. It is removed from messages and from the log.
+- **Hands-off:** the task starts Docker Desktop if it is closed, and a missed day runs at the next chance.
+- **Only while you are logged in:** no Windows password is stored. A computer that is off makes no backups.
+- **One copy, not encrypted:** the files live on that computer only. Copy them somewhere private as well.
+- **What the check proves:** the file restores and its contents arrive intact. It does not compare against the live database, which may change while the dump is taken.
+- **Restoring for real** replaces data, so it stays manual: `./scripts/restore-neon.sh backups/live-<date>.sql.gz`. Practise on an empty Neon branch first.
+
+</details>
+
+---
+
 ## 🏗️ Architecture
 
 The app is deliberately simple: **one container** that serves both the API and the front-end, talking to **one PostgreSQL database**. Everything else (HTTPS, scaling, deploys) is handled by the platform.
@@ -218,6 +274,8 @@ Alternative: a single VPS with `docker-compose.prod.yml` (app + PostgreSQL + Cad
 
 ### Backups
 
+The automatic, checked backup is described in [Daily backups, proven by restore](#-daily-backups-proven-by-restore). The shell scripts below are the manual way, and `restore-neon.sh` is how a file is restored.
+
 ```bash
 ./scripts/backup-neon.sh                                  # writes backups/neon-<date>.sql.gz
 ./scripts/restore-neon.sh backups/neon-<date>.sql.gz      # replaces the target database
@@ -257,8 +315,8 @@ static/         front-end: index.html, css/, js/ (i18n, chart, timer...), logo.s
 tests/          pytest API tests + Node timer tests
 .github/        CI workflow (GitHub Actions)
 ruff.toml       lint settings
-scripts/        backup / restore (VPS and Neon)
-docs/           README screenshots and the CI animation
+scripts/        db_backup.py (daily checked backup), manual backup / restore (VPS and Neon)
+docs/           README screenshots and animations
 ```
 
 ---
@@ -274,6 +332,8 @@ docs/           README screenshots and the CI animation
 **ארכיטקטורה:** קונטיינר אחד (FastAPI שמגיש גם את ה-API וגם את הדפים) שמדבר עם מסד PostgreSQL אחד. האתר רץ ב-Google Cloud Run, המסד ב-Neon, וכל `push` ל-`main` בונה ומעלה גרסה חדשה לבד. ההרשמה בקוד הזמנה, והסיסמאות נשמרות מוצפנות (Argon2).
 
 **בדיקות אוטומטיות:** בכל העלאה ל-`main` ובכל לילה, GitHub בודק את הקוד עם `ruff` ומריץ את כל הבדיקות.
+
+**גיבוי יומי:** `scripts/db_backup.py` מגבה את המסד כל יום, משחזר כל גיבוי למסד זמני ומשווה את מספר הרשומות, ומתריע על כשל.
 
 **הרצה מקומית:** `docker compose up --build`, ואז http://localhost:8000. **גיבוי:** `./scripts/backup-neon.sh`. מדריך העלאה מפורט ב-[DEPLOY.md](DEPLOY.md).
 
