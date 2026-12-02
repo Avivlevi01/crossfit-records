@@ -114,6 +114,8 @@ const STRINGS = {
     back: 'חזרה',
     records_of: 'השיאים של {name}',
     read_only: 'צפייה בלבד',
+    bot_tag: 'בוט',
+    bot_title: 'חשבון הדגמה אוטומטי',
 
     comments: 'הערות',
     no_comments: 'אין הערות עדיין',
@@ -270,6 +272,8 @@ const STRINGS = {
     back: 'Back',
     records_of: "{name}'s records",
     read_only: 'View only',
+    bot_tag: 'BOT',
+    bot_title: 'Automated demo account',
 
     comments: 'Comments',
     no_comments: 'No comments yet',

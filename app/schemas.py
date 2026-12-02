@@ -29,6 +29,7 @@ class UserOut(BaseModel):
 
 
 class UserListItem(UserOut):
+    is_bot: bool = False
     record_count: int
     last_record_on: date | None
 
@@ -117,6 +118,7 @@ class LeaderboardEntry(ValueSet):
     rank: int  # 1 = best. Equal PRs share a rank (1, 1, 3...)
     user_id: int
     username: str
+    is_bot: bool = False
     performed_on: date
     est_1rm: float | None
 
@@ -135,6 +137,7 @@ class CommentOut(BaseModel):
     record_id: int
     author_id: int
     author_username: str
+    author_is_bot: bool = False
     body: str
     created_at: datetime
     can_delete: bool  # true if the current user wrote it or owns the record

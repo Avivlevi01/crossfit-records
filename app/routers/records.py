@@ -153,7 +153,9 @@ def list_users(db: Session = Depends(get_db), _: User = Depends(get_current_user
         .order_by(func.lower(User.username))
     ).all()
     return [
-        UserListItem(id=u.id, username=u.username, record_count=n, last_record_on=last)
+        UserListItem(
+            id=u.id, username=u.username, is_bot=u.is_bot, record_count=n, last_record_on=last
+        )
         for u, n, last in rows
     ]
 
@@ -235,6 +237,7 @@ def _comment_out(c: Comment, record_owner_id: int, me: User) -> CommentOut:
         record_id=c.record_id,
         author_id=c.author_id,
         author_username=c.author.username,
+        author_is_bot=c.author.is_bot,
         body=c.body,
         created_at=c.created_at,
         can_delete=me.id in (c.author_id, record_owner_id),

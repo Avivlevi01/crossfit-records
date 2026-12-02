@@ -257,6 +257,11 @@ html[dir="rtl"] .entry-value { text-align: right; }
 .friend-info strong { font-size: 1.05rem; overflow-wrap: anywhere; }
 .friend-info small { color: var(--muted); }
 .you { color: var(--accent-2); font-weight: 600; font-size: 0.85rem; }
+.bot-tag {
+  display: inline-block; margin-inline-start: 0.4rem; padding: 0 0.4rem;
+  border: 1px solid var(--muted); border-radius: 999px;
+  color: var(--muted); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; vertical-align: middle;
+}
 
 /* ---------- dialog: bottom sheet on phones, centred card on desktop ---------- */
 

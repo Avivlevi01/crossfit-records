@@ -19,6 +19,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    false,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -42,6 +43,8 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(32))
     password_hash: Mapped[str] = mapped_column(String(255))  # never the plain password
     is_admin: Mapped[bool] = mapped_column(default=False)
+    # Demo accounts created by scripts/seed_bots.py: shown with a BOT tag, cannot log in.
+    is_bot: Mapped[bool] = mapped_column(default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     records: Mapped[list["Record"]] = relationship(back_populates="user", cascade="all, delete-orphan")

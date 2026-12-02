@@ -63,6 +63,7 @@ def leaderboard(exercise_id: int, db: Session = Depends(get_db), _: User = Depen
                 rank=rank,
                 user_id=r.user_id,
                 username=r.user.username,
+                is_bot=r.user.is_bot,
                 performed_on=r.performed_on,
                 est_1rm=(
                     pr.est_1rm(r.weight_kg, r.reps)

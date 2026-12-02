@@ -13,6 +13,10 @@ const $ = (sel) => document.querySelector(sel);
 const CATEGORY_ORDER = ['Strength', 'Olympic lifts', 'Gymnastics', 'Benchmark WODs', 'Endurance', 'Hyrox', 'Custom'];
 const KINDS = ['weight_reps', 'reps_only', 'time', 'distance_time'];
 
+function botTag(isBot) {
+  return isBot ? h('span', { class: 'bot-tag', title: t('bot_title') }, t('bot_tag')) : null;
+}
+
 let me = null; // the logged-in user {id, username}
 let exercises = []; // all exercises (default + custom)
 let mineFilter = ''; // selected exercise filter on "my records"
@@ -367,7 +371,7 @@ async function loadComments(rec, panel, countNum) {
         ? comments.map((c) =>
             h('li', { class: 'comment' },
               h('div', { class: 'comment-head' },
-                h('strong', {}, c.author_username),
+                h('strong', {}, c.author_username, botTag(c.author_is_bot)),
                 h('time', { datetime: c.created_at }, fmtDateTime(c.created_at)),
                 c.can_delete
                   ? h('button', {
@@ -476,7 +480,7 @@ function boardRow(e, kind, index) {
     h('a', { href: isMe ? '#/me' : `#/u/${e.user_id}` },
       h('span', { class: 'rank' }, String(e.rank)),
       h('span', { class: 'board-who' },
-        h('strong', {}, e.username, isMe ? h('span', { class: 'you' }, ` ${t('you')}`) : null),
+        h('strong', {}, e.username, botTag(e.is_bot), isMe ? h('span', { class: 'you' }, ` ${t('you')}`) : null),
         h('small', {}, fmtDate(e.performed_on)),
       ),
       h('span', { class: 'board-score' },
@@ -548,7 +552,7 @@ async function viewFriends() {
           h('a', { href: u.id === me.id ? '#/me' : `#/u/${u.id}` },
             h('span', { class: 'avatar', 'aria-hidden': 'true' }, [...u.username][0].toUpperCase()),
             h('span', { class: 'friend-info' },
-              h('strong', {}, u.username, u.id === me.id ? h('span', { class: 'you' }, ` ${t('you')}`) : null),
+              h('strong', {}, u.username, botTag(u.is_bot), u.id === me.id ? h('span', { class: 'you' }, ` ${t('you')}`) : null),
               h('small', {},
                 entriesText(u.record_count),
                 u.last_record_on ? ` · ${t('last_entry', { date: fmtDate(u.last_record_on) })}` : '',
