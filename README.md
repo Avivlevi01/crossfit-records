@@ -40,6 +40,7 @@ Log every lift and benchmark, watch your progress, and see who is leading the bo
 | 💬 **Comments** | Friends can react to a record. Only the owner can edit or delete their own records. |
 | ⏱️ **Workout timer** | Stopwatch, AMRAP, EMOM and Tabata, with sound and a get-ready countdown. |
 | 🎉 **PR celebration** | A short celebration when you beat your previous best. |
+| 🤖 **Demo community** | 14 simulated athletes with realistic records and comments, so the leaderboard and friends list are not empty. They carry a visible BOT tag and cannot log in. See [Owner commands](#-owner-commands). |
 | 🔒 **Invite-only** | Registration needs a shared invite code. Passwords are hashed with Argon2. |
 
 <details>
@@ -189,6 +190,7 @@ erDiagram
         string username "unique, case-insensitive"
         string password_hash "Argon2"
         bool is_admin
+        bool is_bot "demo account, cannot log in"
     }
     EXERCISES {
         int id PK
@@ -289,6 +291,15 @@ Docker is the only requirement. The connection string is typed hidden (or passed
 docker compose exec app python -m app.admin list-users
 docker compose exec app python -m app.admin set-password <username>   # reset a forgotten password
 ```
+
+Demo community (bots): 14 simulated athletes with seeded records and comments. Every bot has `is_bot = true`, shows a **BOT** tag in the app, and has a random thrown-away password, so nobody can log in as one. Real users' data is never touched.
+
+```bash
+docker compose exec app python scripts/seed_bots.py            # add the bots (safe to repeat)
+docker compose exec app python scripts/seed_bots.py --remove   # delete all bots with their records and comments
+```
+
+The script refuses a non-local database unless `--allow-remote` is given. Take a backup first (`scripts/db_backup.py --live`).
 
 ## 🗄️ Changing the database
 
