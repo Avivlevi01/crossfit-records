@@ -4,7 +4,7 @@ Bots are normal rows in `users` with is_bot = true. They show a BOT tag in the a
 (their password is random and thrown away). Safe to run again: bots that already exist are skipped.
 
 Run inside the app container (it has the database settings):
-    docker compose exec app python scripts/seed_bots.py            # add the bots
+    docker compose exec app python scripts/seed_bots.py            # add the 14 bots
     docker compose exec app python scripts/seed_bots.py --remove   # delete all bots and their data
 
 Refuses to touch a database that is not the local docker one, unless --allow-remote is given.
@@ -55,6 +55,12 @@ BOTS = [
     ("Maya_Gym", 1.05, ["Pull-ups", "Muscle-ups", "Handstand Push-ups", "Toes to Bar", "Fran"]),
     ("Omer_Beast", 1.45, ["Back Squat", "Deadlift", "Clean & Jerk", "Snatch", "Murph", "Pull-ups"]),
     ("Shir_Oly", 0.95, ["Snatch", "Clean & Jerk", "Power Clean", "Clean", "Front Squat"]),
+    ("Eli_Rows", 1.0, ["Row 500 m", "Row 2000 m", "Hyrox Row 1 km", "Run 1 km", "Pull-ups"]),
+    ("Lior.fit", 0.8, ["Back Squat", "Shoulder Press", "Toes to Bar", "Karen", "Run 5 km"]),
+    ("Gal_Murph", 1.2, ["Murph", "Pull-ups", "Run 5 km", "Helen", "Thruster"]),
+    ("Roni_Press", 1.1, ["Bench Press", "Shoulder Press", "Push Press", "Deadlift", "Handstand Push-ups"]),
+    ("Avi_Newbie", 0.55, ["Back Squat", "Run 1 km", "Pull-ups", "Thruster"]),
+    ("Tal_Engine", 1.3, ["Run 5 km", "Row 2000 m", "Hyrox Full Race", "Run (any distance)", "Fran"]),
 ]
 
 COMMENTS = [
